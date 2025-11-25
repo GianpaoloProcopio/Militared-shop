@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+:root{
+    --color-background: #1b4d3e;
+    --color-background-2: #12362c;
+    --color-background-3: #216550;
+    --color-span: #388f1b;
+    --color-light: #eee;
+    --color-white: #ffffff;
+    --color-number: #b1b090;
+    --color-text: #fffdd5;
+    --color-text-2: #fffdd5bd;
+    --color-link: #686868;
+    --color-icon: #ffd0a3;
+    --color-button: #f75300;
+    --color-button-hoover: #ff712afc;
+    --color-error: #ff0000;
+    --transition: all 0.4s ease-out;
+    --box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.4);
+    --scale: scale(1.05);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    transition: var(--transition);
+
+}
+
+body{
+    width: 100%;
+    height: 100%;
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+.btn-primary{
+    width: 200px;
+    height: 45px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: var(--box-shadow);
+    background: var(--color-button);
+    color: var(--color-text);
+    transition: var(--treansition);
+
+    &:hover{
+        background: var(--color-button-hoover);
+    }
+
+    &:disabled{
+        background-color: var(--color-link);
+        cursor: not-allowed;
+    }
+}
+
+h1{
+    font-size: 48px;
+    font-weight: 800;
+}

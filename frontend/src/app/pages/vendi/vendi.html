@@ -1,0 +1,46 @@
+<section class="vendi">
+    <h1>VENDI</h1>
+
+    <form [formGroup]="formProduct" (ngSubmit)="addProduct()">
+
+        @if (formError){
+            <div class="error">{{ formError }}</div>
+        }
+
+        @if (formProduct.controls['nome']?.invalid && formProduct.controls['nome']?.touched) {
+            <div class="error">Il nome è obbligatorio.</div>
+        }
+        <input type="text" placeholder="NOME" formControlName="nome">
+
+        @if (formProduct.controls['url']?.invalid && formProduct.controls['url']?.touched) {
+            <div class="error">L'url è obbligatorio.</div>
+        }
+        <input type="text" placeholder="URL FOTO" formControlName="url">
+
+        @if (formProduct.controls['descrizione']?.invalid && formProduct.controls['descrizione']?.touched) {
+            <div class="error">La descrizione è obbligatoria.</div>
+        }
+        <textarea name="descrizione" placeholder="DESCRIZIONE DELL'ARTICOLO" formControlName="descrizione"></textarea>
+        
+        @if (formProduct.controls['prezzo']?.invalid && formProduct.controls['prezzo']?.touched) {
+            <div class="error">Il prezzo è obbligatorio.</div>
+        }
+        <input type="number" placeholder="PREZZO" formControlName="prezzo">
+
+        @if (formProduct.controls['categoria']?.invalid && formProduct.controls['categoria']?.touched) {
+            <div class="error">La categoria è obbligatoria.</div>
+        }
+        <input type="text" placeholder="CATEGORIA" formControlName="categoria">
+
+        @if (formProduct.controls['marca']?.invalid && formProduct.controls['marca']?.touched) {
+            <div class="error">La marca è obbligatorio.</div>
+        }
+        <input type="text" placeholder="MARCA" formControlName="marca">
+
+        <div class="buttons">
+            <button class="btn-primary" [disabled]="formProduct.invalid" type="submit">PUBBLICA</button>
+            <button class="btn-primary danger">ANNULLA</button>
+        </div>
+        
+    </form>
+</section>

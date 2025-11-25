@@ -1,0 +1,38 @@
+<div class="explore">
+    <h1 class="title">Prodotti</h1>
+
+    @if(loading){
+
+        <div class="skeleton">
+            <div class="card xs"></div>
+            <div class="card xl"></div>
+            <div class="card md"></div>
+            <div class="card sm"></div>
+            <div class="card lg"></div>
+            <div class="card xs"></div>
+            <div class="card xl"></div>
+            <div class="card md"></div>
+            <div class="card sm"></div>
+            <div class="card lg"></div>
+            <div class="card xs"></div>
+            <div class="card xl"></div>
+            <div class="card md"></div>
+            <div class="card sm"></div>
+            <div class="card lg"></div>
+        </div>
+    } @else {
+
+    
+        <div class="masonry">
+
+            @for (product of products; track $index) {
+                <div class="card" [ngClass]="getClassCardProduct($index)" (click)="goToProduct(product.id)">
+                    <img [src]="product.fotourl" [alt]="product.nome">
+                    <h3>{{ product.nome }}</h3>
+                    <p>€{{ product.prezzo }}</p>
+                </div>
+            }
+
+        </div>
+    }
+</div>

@@ -1,0 +1,31 @@
+<nav class="navbar">
+    
+    <section class="left">
+        <a [routerLink]="['/home']"><img src="assets/images/logo.svg" alt="logo"/></a>
+    </section>
+
+    <section class="center">
+        <a href="">ABBIGLIAMENTO</a>
+        <a href="">DIVISE</a>
+        <a href="">CALZATURE</a>
+        <a href="">ZAINI</a>
+        <a href="">ACCESSORI</a>
+         <a [routerLink]="['/vendi']">VENDI</a>
+    </section>
+
+    <section class="right">
+        <a href=""><i class="fa-solid fa-magnifying-glass"></i></a>
+        <a [routerLink]="['/home']"><i class="fa-solid fa-house"></i></a>
+        <a [routerLink]="['/salvati']"><i class="fa-solid fa-heart"></i></a>
+        <a [routerLink]="['/carrello']"><i class="fa-solid fa-cart-shopping"></i></a>
+       
+        @if (isLogged()){
+            <a [routerLink]="['/account']"><i class="fa-solid fa-circle-user"></i></a>
+        }@else {
+            <a  [routerLink]="['/login']"><i class="fa-solid fa-circle-user"></i></a>
+        }
+        
+    </section>
+
+</nav>
+

@@ -1,0 +1,95 @@
+<div class="login-page">
+    
+    <div class="container" [class.active]="active" id="container">
+
+        <section class="container-form registrati">
+            <form [formGroup]="formRegister" (ngSubmit)="register()">
+                <h1>Registrati</h1>
+                <div class="social-icons">
+                    <a href="#" class="icon" (click)="loginGoogle()"><i class="fa-brands fa-google"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-amazon"></i></a>
+                </div>
+                <p>oppure registrati con email e password</p>
+                @if (formError){
+                    <div class="error">{{ formError }}</div>
+                }
+                
+                @if (formRegister.controls['nome']?.invalid && formRegister.controls['nome']?.touched) {
+                    <div class="error">Il nome è obbligatorio.</div>
+                }
+                <input type="text" placeholder="Nome" formControlName="nome">
+
+                
+                @if (formRegister.controls['cognome']?.invalid && formRegister.controls['cognome']?.touched) {
+                    <div class="error">Il cognome è obbligatorio.</div>
+                }
+                <input type="text" placeholder="Cognome" formControlName="cognome">
+
+                
+                @if (formRegister.controls['email']?.invalid && formRegister.controls['email']?.touched) {
+                    <div class="error">Inserisci una email valida.</div>
+                }
+                <input type="email" placeholder="Email" formControlName="email">
+
+                
+                @if (formRegister.controls['psw']?.invalid && formRegister.controls['psw']?.touched) {
+                    <div class="error">La password è obbligatoria.</div>
+                }
+                <input type="password" placeholder="Password" formControlName="psw">
+                
+                @if (formRegister.controls['psw2']?.invalid && formRegister.controls['psw2']?.touched) {
+                    <div class="error">Le password devono corrispondere.</div>
+                }
+                <input type="password" placeholder="Ripeti Password" formControlName="psw2">
+
+                <button class="btn-primary" type="submit" [disabled]="formRegister.invalid">REGISTRATI</button>
+                <p class="label" (click)="toggleLogin()">Se hai un account ACCEDI!</p>
+            </form>
+        </section>
+
+        <section class="container-form accedi">
+            <form [formGroup]="formLogin" (ngSubmit)="login()">
+                <h1>Accedi</h1>
+                <div class="social-icons">
+                    <a href="#" class="icon" (click)="loginGoogle()"><i class="fa-brands fa-google"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-amazon"></i></a>
+                </div>
+                <p>oppure entra con le tue credenziali</p>
+                @if (formError){
+                    <div class="error">{{ formError }}</div>
+                }
+                
+                @if (formLogin.controls['emailLog']?.invalid && formLogin.controls['emailLog']?.touched) {
+                    <div class="error">Inserisci una email valida.</div>
+                }
+                <input type="email" placeholder="Email" formControlName="emailLog">
+
+                
+                @if (formLogin.controls['pswLog']?.invalid && formLogin.controls['pswLog']?.touched ) {
+                    <div class="error">La password è obbligatoria.</div>
+                }
+                <input type="password" placeholder="Password" formControlName="pswLog">
+
+                <p>Hai dimenticato la <a [routerLink]="['/recupera-password']">Password</a></p>
+                <button class="btn-primary" type="submit" [disabled]="formLogin.invalid">ACCEDI</button>
+                <p class="label" (click)="toggleRegister()">Se non hai un account Registrati!</p>
+            </form>
+        </section>
+        
+        <section class="container-toggle">
+            <div class="toggle toggle-registrati">
+                <h1>Benvenuto!</h1>
+                <p>Registrati usando le tue informazioni per accedere alle funzionalità del sito</p>
+                <button class="btn-primary" (click)="toggleRegister()" type="button">REGISTRATI</button>
+            </div>
+
+            <div class="toggle toggle-accedi">
+                <h1>Bentornato!</h1>
+                <p>Inserisci le tue credenziali per usare tutte le funzionalità del sito</p>
+                <button class="btn-primary" (click)="toggleLogin()" type="button">ACCEDI</button>
+            </div>
+        </section>
+    </div>  
+</div>

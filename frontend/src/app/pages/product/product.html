@@ -1,0 +1,40 @@
+<div class="product">
+
+    @if(loading){
+
+        <div class="skeleton">
+
+            <div class="left">
+                <div class="img"></div>
+            </div>
+
+            <div class="right">
+                <div class="text marca"></div>
+                <div class="text title"></div>
+                <div class="text prezzo"></div>
+                <div class="text descrizione"></div>
+            </div>
+
+        </div>
+
+    } @else{
+
+
+        <div class="content">
+
+            <div class="left">
+                <img [src]="product.url" [alt]="product.nome">
+            </div>
+
+            <div class="right">
+                <p class="marca">{{ product.marca}}</p>
+                <h1 class="nome">{{ product.nome }}</h1>
+                <p class="prezzo">€{{ product.prezzo }}</p>
+                <p class="descrizione">{{product.descrizione}}</p>
+            </div>
+
+            
+        </div>
+    }
+</div>
+

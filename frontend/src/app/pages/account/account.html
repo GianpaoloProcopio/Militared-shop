@@ -1,0 +1,13 @@
+
+<section class="account">
+
+    <form class="info" [formGroup]="formUserData">
+        <i class="fa-solid fa-circle-user"></i>
+        <input type="text" value="Nome" #nome formControlName="nome" readonly>
+        <input type="text" value="Cognome" #cognome formControlName="cognome" readonly>
+        <input type="email" value="email" #email formControlName="email" readonly>
+        <button class="btn-primary">Modifica profilo</button>
+    </form>
+
+    <button (click)="onLogout()" class="btn-primary">LOGOUT</button>
+</section>

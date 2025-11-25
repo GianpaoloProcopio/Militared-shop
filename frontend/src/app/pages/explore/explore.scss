@@ -1,0 +1,136 @@
+.explore {
+    padding: 100px 2rem 0 2rem;
+    background: var(--color-background);
+
+    .title {
+        font-size: 2rem;
+        font-weight: 600;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .masonry, .skeleton{
+
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        grid-auto-rows: 1px; 
+        gap: 1rem;
+
+        .card{
+            background: var(--color-background-2);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(-box-shadow);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+            &.xs { 
+                grid-row-end: span 18; 
+            }
+
+            &.sm { 
+                grid-row-end: span 22; 
+            }
+
+            &.md { 
+                grid-row-end: span 26; 
+                
+            }
+
+            &.lg { 
+                grid-row-end: span 30; 
+                
+            }
+
+            &.xl { 
+                grid-row-end: span 34; 
+                
+            }
+        }
+    }
+
+    .skeleton{
+        .card{
+            background: linear-gradient(100deg, #0f2921 30%, #15372d 50%, #0f2921 70%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+    }
+
+    .masonry {
+
+        .card {
+
+            &:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+                filter: brightness(1.2)
+            }
+
+            img {
+                width: 100%;
+                height: calc(100% - 85px);
+                display: block;
+                object-fit: cover;
+                flex-shrink: 0;
+            }
+
+            .info{
+                height: 20px;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+                margin: 0.8rem 1rem 0 1rem;
+            }
+
+            p {
+                color: var(--color-number);
+                font-weight: 500;
+                margin: 0.3rem 1rem 1rem 1rem;
+            }
+
+            &.xs { 
+                grid-row-end: span 18; 
+            }
+
+            &.sm { 
+                grid-row-end: span 22; 
+            }
+
+            &.md { 
+                grid-row-end: span 26; 
+                
+            }
+
+            &.lg { 
+                grid-row-end: span 30; 
+                
+            }
+
+            &.xl { 
+                grid-row-end: span 34; 
+                
+            }
+        }
+    }
+}
+
+@media (max-width: 848px) {
+    .explore {
+        .masonry {
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        }
+    }
+}
+
+@keyframes shimmer {
+
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
